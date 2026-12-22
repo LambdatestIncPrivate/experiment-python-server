@@ -100,7 +100,8 @@ class LocalEvaluationClient:
         flag_configs = self.flag_config_storage.get_flag_configs()
         if flag_configs is None or len(flag_configs) == 0:
             return {}
-        self.logger.debug(f"[Experiment] Evaluate: user={user} - Flags: {flag_configs}")
+        # Lazy %s args: an f-string would render every flag config on each call even with debug off.
+        self.logger.debug("[Experiment] Evaluate: user=%s - Flags: %s", user, flag_configs)
         sorted_flags = topological_sort(flag_configs, flag_keys and list(flag_keys))
         if not sorted_flags:
             return {}
